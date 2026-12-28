@@ -41,10 +41,8 @@ public class TestBase {
 		}
 
 		if (prop.getProperty("Browser").equalsIgnoreCase("chrome")) {
-			System.setProperty("webdriver.chrome.driver", ".\\src\\test\\resources\\Drivers\\chromedriver.exe");
 			driver = new ChromeDriver();
 		} else if (prop.getProperty("Browser").equalsIgnoreCase("firefox")) {
-			System.setProperty("webdriver.chrome.driver", ".src\\test\\resources\\Drivers\\chromedriver.exe");
 			driver = new FirefoxDriver();
 		}
 

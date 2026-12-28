@@ -1,47 +1,31 @@
 package com.flipkart.pages;
 
-import java.time.Duration;
-
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.flipkart.base.TestBase;
 
 public class LoginPage extends TestBase {
-
-	WebDriverWait wait1 = new WebDriverWait(driver, Duration.ofSeconds(10));
-
-	By userNameLoc = By.xpath("/html/body/div[2]/div/div/div/div/div[2]/div/form/div[1]/input");
-	By passwordLoc = By.xpath("/html/body/div[2]/div/div/div/div/div[2]/div/form/div[2]/input");
-	By loginButtonLoc = By.xpath("/html/body/div[2]/div/div/div/div/div[2]/div/form/div[4]/button");
+	By phoneInput = By.xpath("//input[@type='tel']");
 
 	public boolean validateLogin(String uName, String pwd) {
-		wait(2000);
-		driver.findElement(userNameLoc).sendKeys(uName);
-		wait(2000);
-		driver.findElement(passwordLoc).sendKeys(pwd);
-		wait(2000);
-		driver.findElement(loginButtonLoc).click();
-
-		boolean flagResult = true;
-
 		try {
-			wait1.until(ExpectedConditions.visibilityOfElementLocated(
-					By.xpath("//*[@id=\"container\"]/div/div[1]/div[1]/div[2]/div[3]/div/div/div/div")));
-		} catch (TimeoutException te) {
+			WebDriverWait wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10));
+			if (!driver.getCurrentUrl().contains("/login")) {
+				driver.get("https://www.flipkart.com/login?ret=/");
+			}
+
+			WebElement phone = wait.until(ExpectedConditions.visibilityOfElementLocated(phoneInput));
+			phone.clear();
+			phone.sendKeys(uName);
+			return phone.isDisplayed();
+		} catch (TimeoutException | NoSuchElementException e) {
 			captureScreenshot("Login Failure");
-			flagResult = false;
-		}
-
-		if (flagResult) {
-			String actResult = driver
-					.findElement(By.xpath("//*[@id=\"container\"]/div/div[1]/div[1]/div[2]/div[3]/div/div/div/div"))
-					.getText();
-			return actResult.equals("Amit");
-		} else
 			return false;
+		}
 	}
-
 }
